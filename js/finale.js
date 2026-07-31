@@ -1,57 +1,127 @@
-const text = `
+/* ==========================================
+   GRAND FINALE
+========================================== */
 
-Out of billions of people...
+const loveBtn = document.getElementById("loveBtn");
 
-My heart chose you.
+if(loveBtn){
 
-And if I had to choose again...
+loveBtn.addEventListener("click",()=>{
 
-I'd still choose you.
+// Fireworks
 
-Every.
+if(typeof confetti!=="undefined"){
 
-Single.
+const duration=3000;
 
-Time.
+const end=Date.now()+duration;
 
-❤️
+(function frame(){
 
-Happy Birthday Baby.
+confetti({
+
+particleCount:6,
+
+angle:60,
+
+spread:60,
+
+origin:{x:0}
+
+});
+
+confetti({
+
+particleCount:6,
+
+angle:120,
+
+spread:60,
+
+origin:{x:1}
+
+});
+
+if(Date.now()<end){
+
+requestAnimationFrame(frame);
+
+}
+
+})();
+
+}
+
+// Floating Hearts
+
+for(let i=0;i<60;i++){
+
+setTimeout(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="final-heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*35)+"px";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+},i*120);
+
+}
+
+// Final Message
+
+setTimeout(()=>{
+
+const card=document.querySelector(".final-card");
+
+card.innerHTML=`
+
+<h1 style="font-size:70px;">❤️</h1>
+
+<h2>Happy Birthday Eshu Ji</h2>
+
+<p>
+
+May your life always be filled with
+
+love,
+
+happiness,
+
+peace,
+
+and success.
+
+<br><br>
+
+Thank you for visiting this little surprise.
+
+<br><br>
+
+<b>Made with ❤️ by Raunak</b>
+
+</p>
 
 `;
 
-const typing=document.getElementById("typing");
+},2500);
 
-const button=document.getElementById("loveBtn");
-
-let i=0;
-
-function type(){
-
-if(i<text.length){
-
-typing.innerHTML+=text.charAt(i);
-
-i++;
-
-setTimeout(type,60);
+});
 
 }
 
-else{
-
-button.style.display="inline-block";
-
-}
-
-}
-
-type();
-
-button.onclick=function(){
-
-document.querySelector(".container").style.display="none";
-
-document.getElementById("secretPage").style.display="block";
-
-}
+console.log("🎆 Grand Finale Loaded");

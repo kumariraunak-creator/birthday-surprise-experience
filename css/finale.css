@@ -1,148 +1,177 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
-}
+/* ==========================================
+   GRAND FINALE - PREMIUM V2
+   Author : Raunak
+========================================== */
 
-body{
+.final-section{
 
-background:#050505;
+    min-height:100vh;
 
-overflow:hidden;
+    display:flex;
 
-height:100vh;
+    justify-content:center;
 
-display:flex;
+    align-items:center;
 
-justify-content:center;
+    text-align:center;
 
-align-items:center;
+    padding:120px 20px;
 
-color:white;
+    position:relative;
 
-}
-
-canvas{
-
-position:fixed;
-
-width:100%;
-
-height:100%;
-
-z-index:0;
+    overflow:hidden;
 
 }
 
-.container{
+.final-card{
 
-position:relative;
+    max-width:900px;
 
-z-index:2;
+    padding:60px;
 
-text-align:center;
+    border-radius:30px;
 
-}
+    background:rgba(255,255,255,.06);
 
-h1{
+    backdrop-filter:blur(18px);
 
-font-family:Great Vibes,cursive;
+    border:1px solid rgba(255,255,255,.12);
 
-font-size:70px;
-
-color:#ff4d6d;
-
-}
-
-h2{
-
-margin:20px;
-
-font-size:45px;
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.4);
 
 }
 
-#typing{
+.final-card h1{
 
-margin-top:30px;
+    font-size:72px;
 
-font-size:22px;
+    color:white;
 
-line-height:40px;
-
-width:80%;
-
-max-width:850px;
-
-margin-inline:auto;
-
-min-height:220px;
+    margin-bottom:20px;
 
 }
 
-button{
+.final-card h2{
 
-margin-top:40px;
+    font-family:'Great Vibes',cursive;
 
-padding:18px 40px;
+    font-size:90px;
 
-font-size:20px;
+    color:#ff4d6d;
 
-background:#e63946;
-
-border:none;
-
-border-radius:50px;
-
-color:white;
-
-cursor:pointer;
-
-display:none;
+    margin-bottom:30px;
 
 }
 
-#secretPage{
+.final-card p{
 
-display:none;
+    color:#ddd;
 
-position:absolute;
+    font-size:22px;
 
-inset:0;
+    line-height:38px;
 
-background:black;
-
-padding:80px;
-
-text-align:center;
-
-overflow:auto;
+    margin-bottom:50px;
 
 }
 
-#secretPage h1{
+#loveBtn{
 
-font-family:Great Vibes,cursive;
+    padding:18px 45px;
 
-font-size:65px;
+    border:none;
 
-margin-bottom:40px;
+    border-radius:50px;
 
-color:#ff4d6d;
+    background:linear-gradient(
+    90deg,
+    #ff4d6d,
+    #ff758f);
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.35s;
 
 }
 
-#secretPage p{
+#loveBtn:hover{
 
-font-size:24px;
+    transform:translateY(-5px);
 
-line-height:55px;
+    box-shadow:
+    0 0 35px rgba(255,77,109,.7);
 
-white-space:pre-line;
+}
 
-max-width:900px;
+/* Floating Hearts */
 
-margin:auto;
+.final-heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    color:#ff4d6d;
+
+    pointer-events:none;
+
+    animation:heartFly linear forwards;
+
+}
+
+@keyframes heartFly{
+
+0%{
+
+transform:translateY(0) scale(1);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-110vh) scale(2);
+
+opacity:0;
+
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.final-card{
+
+padding:35px 20px;
+
+}
+
+.final-card h1{
+
+font-size:48px;
+
+}
+
+.final-card h2{
+
+font-size:60px;
+
+}
+
+.final-card p{
+
+font-size:18px;
+
+line-height:30px;
+
+}
 
 }

@@ -1,153 +1,360 @@
-*{
+/* ==========================================
+   GIFTS SECTION - PREMIUM V2
+   Author : Raunak
+========================================== */
 
-margin:0;
+.gift-section{
 
-padding:0;
+    min-height:100vh;
 
-box-sizing:border-box;
+    padding:120px 20px;
 
-font-family:Poppins,sans-serif;
+    position:relative;
 
-}
+    overflow:hidden;
 
-body{
-
-background:#111;
-
-color:white;
-
-text-align:center;
-
-padding:40px;
-
-overflow:hidden;
+    text-align:center;
 
 }
 
-h1{
+.gift-section .section-title{
 
-font-family:Great Vibes,cursive;
+    font-size:60px;
 
-font-size:60px;
+    font-family:'Great Vibes',cursive;
 
-color:#ff4d6d;
+    color:#ff4d6d;
 
-margin-bottom:50px;
-
-}
-
-.gift-container{
-
-display:grid;
-
-grid-template-columns:repeat(3,1fr);
-
-gap:40px;
-
-max-width:700px;
-
-margin:auto;
+    margin-bottom:15px;
 
 }
 
-.gift{
+.gift-section .section-subtitle{
 
-font-size:90px;
+    color:#ddd;
 
-cursor:pointer;
+    font-size:20px;
 
-transition:.3s;
-
-}
-
-.gift:hover{
-
-transform:scale(1.15) rotate(8deg);
+    margin-bottom:70px;
 
 }
 
-.popup{
+/* ===============================
+   Gift Grid
+================================ */
 
-display:none;
+.gift-grid{
 
-position:fixed;
+    display:grid;
 
-top:0;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
 
-left:0;
+    gap:40px;
 
-width:100%;
+    max-width:1000px;
 
-height:100%;
-
-background:rgba(0,0,0,.9);
-
-justify-content:center;
-
-align-items:center;
+    margin:auto;
 
 }
 
-.popup-content{
+/* ===============================
+   Gift Box
+================================ */
 
-background:white;
+.gift-box{
 
-color:#333;
+    position:relative;
 
-padding:40px;
+    width:220px;
 
-border-radius:20px;
+    height:220px;
 
-width:80%;
+    margin:auto;
 
-max-width:500px;
+    cursor:pointer;
 
-text-align:center;
-
-}
-
-.popup-content h2{
-
-color:#e63946;
-
-margin-bottom:20px;
+    transition:.4s ease;
 
 }
 
-.close{
+/* Floating */
 
-position:absolute;
+.gift-box:hover{
 
-top:20px;
+    transform:
 
-right:40px;
+        translateY(-12px)
 
-font-size:40px;
+        rotate(-3deg)
 
-color:white;
-
-cursor:pointer;
+        scale(1.05);
 
 }
 
-button{
+/* Base */
 
-display:none;
+.gift-body{
 
-margin:50px auto;
+    position:absolute;
 
-padding:16px 35px;
+    bottom:0;
 
-font-size:18px;
+    width:100%;
 
-border:none;
+    height:160px;
 
-border-radius:40px;
+    background:linear-gradient(
 
-background:#e63946;
+        145deg,
 
-color:white;
+        #ff4d6d,
 
-cursor:pointer;
+        #ff758f
+
+    );
+
+    border-radius:12px;
+
+    box-shadow:
+
+        0 20px 40px rgba(0,0,0,.35),
+
+        0 0 30px rgba(255,77,109,.25);
+
+}
+
+/* Lid */
+
+.gift-lid{
+
+    position:absolute;
+
+    top:20px;
+
+    left:-5%;
+
+    width:110%;
+
+    height:55px;
+
+    background:linear-gradient(
+
+        145deg,
+
+        #ff6384,
+
+        #ff4d6d
+
+    );
+
+    border-radius:12px;
+
+    transition:.5s ease;
+
+    z-index:2;
+
+}
+
+/* Ribbon Vertical */
+
+.gift-body::before,
+
+.gift-lid::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:20px;
+
+    height:100%;
+
+    background:#fff;
+
+}
+
+/* Ribbon Horizontal */
+
+.gift-lid::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:50%;
+
+    left:0;
+
+    width:100%;
+
+    height:18px;
+
+    transform:translateY(-50%);
+
+    background:#fff;
+
+}
+
+/* Bow */
+
+.bow{
+
+    position:absolute;
+
+    top:-15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:38px;
+
+    z-index:5;
+
+}
+
+/* Glow */
+
+.gift-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-20px;
+
+    border-radius:20px;
+
+    background:radial-gradient(
+
+        circle,
+
+        rgba(255,77,109,.25),
+
+        transparent
+
+    );
+
+    filter:blur(25px);
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.gift-box:hover::before{
+
+    opacity:1;
+
+}
+
+/* Open */
+
+.gift-box.open .gift-lid{
+
+    transform:
+
+        rotate(-25deg)
+
+        translateY(-70px);
+
+}
+
+/* Message */
+
+.gift-message{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:25px;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    opacity:0;
+
+    transition:.5s;
+
+    z-index:10;
+
+}
+
+.gift-box.open .gift-message{
+
+    opacity:1;
+
+}
+
+/* ===============================
+   Responsive
+================================ */
+
+@media(max-width:768px){
+
+.gift-section{
+
+padding:90px 20px;
+
+}
+
+.gift-section .section-title{
+
+font-size:44px;
+
+}
+
+.gift-grid{
+
+grid-template-columns:1fr;
+
+gap:35px;
+
+}
+
+.gift-box{
+
+width:200px;
+
+height:200px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.gift-box{
+
+width:180px;
+
+height:180px;
+
+}
+
+.gift-message{
+
+font-size:17px;
+
+padding:18px;
+
+}
 
 }

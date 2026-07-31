@@ -1,0 +1,175 @@
+/* ==========================
+CAKE
+========================== */
+
+.cake-section{
+
+padding:120px 20px;
+
+text-align:center;
+
+}
+
+.cake{
+
+position:relative;
+
+width:260px;
+
+margin:70px auto;
+
+}
+
+.cake-bottom{
+
+height:90px;
+
+background:#ff4d6d;
+
+border-radius:0 0 15px 15px;
+
+}
+
+.cake-middle{
+
+height:70px;
+
+margin:0 20px;
+
+background:#ff758f;
+
+}
+
+.cake-top{
+
+height:50px;
+
+margin:0 40px;
+
+background:#ff9bb2;
+
+border-radius:15px 15px 0 0;
+
+}
+
+.candles{
+
+position:absolute;
+
+top:-70px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+display:flex;
+
+gap:35px;
+
+}
+
+.candle{
+
+width:12px;
+
+height:60px;
+
+background:white;
+
+position:relative;
+
+border-radius:5px;
+
+}
+
+.flame{
+
+position:absolute;
+
+top:-18px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:18px;
+
+height:22px;
+
+background:gold;
+
+border-radius:50% 50% 50% 50%;
+
+box-shadow:
+
+0 0 20px gold,
+
+0 0 40px orange;
+
+animation:flicker .25s infinite alternate;
+
+}
+
+@keyframes flicker{
+
+from{
+
+transform:translateX(-50%) scale(.9);
+
+}
+
+to{
+
+transform:translateX(-50%) scale(1.15);
+
+}
+
+}
+
+.flame.off{
+
+opacity:0;
+
+transform:scale(0);
+
+}
+
+#blowBtn{
+
+margin-top:50px;
+
+padding:18px 35px;
+
+border:none;
+
+border-radius:50px;
+
+background:#ff4d6d;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#blowBtn:hover{
+
+transform:scale(1.05);
+
+}
+
+#wishMessage{
+
+margin-top:40px;
+
+font-size:34px;
+
+font-family:'Great Vibes',cursive;
+
+color:#ff4d6d;
+
+}

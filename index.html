@@ -3,57 +3,530 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Happy Birthday Baby ❤️</title>
+    <title>Eshu Ji ❤️ | A Birthday Experience</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Google Fonts -->
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- AOS -->
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/hero.css">
+
+    <link rel="stylesheet" href="css/envelope.css">
+
+    <link rel="stylesheet" href="css/gallery.css">
+
+    <link rel="stylesheet" href="css/timeline.css">
+
+    <link rel="stylesheet" href="css/gifts.css">
+
+    <link rel="stylesheet" href="css/finale.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
 
 </head>
 
 <body>
 
-<div class="hearts"></div>
+<!-- =======================================
+PRELOADER
+======================================= -->
 
-<div class="container">
+<div id="preloader">
 
-<h2>Happy Birthday</h2>
+    <div class="loader-content">
 
-<h1>Eshu ❤️</h1>
+        <div class="loader-heart">
 
-<p>
+            ❤
 
-Today belongs to the most amazing person in my life.
+        </div>
 
-May your smile never fade,
+        <h1>
 
-and may every dream come true.
+            Preparing Something Special...
 
-</p>
+        </h1>
 
-<button id="musicBtn">
+        <h2>
 
-🎵 Play Music
+            For Eshu Ji
 
-</button>
+        </h2>
 
-<button id="surpriseBtn">
+        <div class="loading-bar">
 
-🎁 Open Your First Surprise
+            <div id="progress"></div>
 
-</button>
+        </div>
+
+        <p id="percent">
+
+            0%
+
+        </p>
+
+    </div>
 
 </div>
 
-<script src="script.js"></script>
+<!-- =======================================
+BACKGROUND
+======================================= -->
+
+<div id="stars"></div>
+
+<div id="hearts"></div>
+
+<div id="shooting-stars"></div>
+
+<div id="moon"></div>
+
+<!-- =======================================
+HERO
+======================================= -->
+
+<section class="hero" id="home">
+
+    <div class="glass">
+
+        <p class="made">
+
+            Crafted With Love
+
+            <span>
+
+                Raunak ❤️
+
+            </span>
+
+        </p>
+
+        <h1>
+
+            Happy Birthday
+
+        </h1>
+
+        <h2>
+
+            Eshu Ji
+
+        </h2>
+
+        <p class="typing">
+
+            <span id="typed"></span>
+
+        </p>
+
+        <div class="buttons">
+
+            <button id="musicBtn">
+
+                <i class="fa-solid fa-music"></i>
+
+                Music
+
+            </button>
+
+            <button id="journeyBtn">
+
+                ✨ Begin Your Birthday Story
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="scroll">
+
+        <i class="fa-solid fa-angle-down"></i>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+ENVELOPE
+======================================= -->
+
+<section class="envelope-section" id="letter">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            A Letter Waiting Just For You
+
+        </h2>
+
+        <p class="section-subtitle">
+
+            Click the envelope to reveal your surprise ❤️
+
+        </p>
+
+        <div class="envelope-wrapper">
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+
+                    <h3>
+
+                        Dear Eshu Ji,
+
+                    </h3>
+
+                    <p id="letterText"></p>
+
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+MEMORY GALLERY
+======================================= -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Our Beautiful Memories
+        </h2>
+
+        <p class="section-subtitle">
+            Every picture tells a story ❤️
+        </p>
+
+        <div class="gallery-grid">
+
+            <div class="photo-card"><img src="images/photo1.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo2.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo3.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo4.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo5.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo6.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo7.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo8.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo9.jpg" alt=""></div>
+            <div class="photo-card"><img src="images/photo10.jpg" alt=""></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+LOVE TIMELINE
+======================================= -->
+
+<section class="timeline-section" id="timeline">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Our Journey Together
+        </h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span>💖</span>
+                <h3>First Conversation</h3>
+                <p>One message changed everything.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>🌸</span>
+                <h3>Best Memories</h3>
+                <p>Every little moment became unforgettable.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>🎂</span>
+                <h3>Your Birthday</h3>
+                <p>A special day deserves a special surprise.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+100 REASONS
+======================================= -->
+
+<section class="reasons-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Reasons Why You're So Special
+        </h2>
+
+        <div class="reasons-grid">
+
+            <div class="reason-card">Your Smile 😊</div>
+
+            <div class="reason-card">Your Caring Nature ❤️</div>
+
+            <div class="reason-card">Your Kind Heart 🌸</div>
+
+            <div class="reason-card">You Always Support Me ✨</div>
+
+            <div class="reason-card">You Make Me Happy 💖</div>
+
+            <div class="reason-card">
+                ...and 95 more surprises 💌
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+GIFT BOXES
+======================================= -->
+
+<section class="gift-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            Open Your Gifts 🎁
+
+        </h2>
+
+        <div class="gift-grid">
+
+            <div class="gift-box">
+                🎁
+            </div>
+
+            <div class="gift-box">
+                🎁
+            </div>
+
+            <div class="gift-box">
+                🎁
+            </div>
+            <!-- =======================================
+BIRTHDAY CAKE
+======================================= -->
+
+<section class="cake-section" id="cake">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Make A Birthday Wish 🎂
+        </h2>
+
+        <p class="section-subtitle">
+            Blow out the candles and make a wish ❤️
+        </p>
+
+        <div class="cake">
+
+            <div class="cake-top"></div>
+
+            <div class="cake-middle"></div>
+
+            <div class="cake-bottom"></div>
+
+            <div class="candles">
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button id="blowBtn">
+            🎂 Blow The Candles
+        </button>
+
+        <h3 id="wishMessage"></h3>
+
+    
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+FINAL MESSAGE
+======================================= -->
+
+<section class="final-section" id="final">
+
+    <div class="final-card">
+
+        <h1>Happy Birthday</h1>
+
+        <h2>Eshu Ji ❤️</h2>
+
+        <p>
+
+            Thank you for being such a beautiful part of my life.
+
+            <br><br>
+
+            I hope your smile never fades,
+
+            your dreams always come true,
+
+            and your heart is always filled with happiness.
+
+            <br><br>
+
+            This little website is just a small gift,
+
+            made with lots of love,
+
+            especially for you.
+
+        </p>
+
+        <button id="loveBtn">
+
+            ❤️ One Last Surprise
+
+        </button>
+
+    </div>
+
+</section>
+
+            You make every ordinary day feel extraordinary.
+
+            <br><br>
+
+            I hope your birthday is filled with happiness,
+
+            laughter,
+
+            love,
+
+            and countless beautiful memories.
+
+            <br><br>
+
+            I will always pray for your smile,
+
+            your dreams,
+
+            and your happiness.
+
+        </p>
+
+        <button id="loveBtn">
+
+            I Love You Forever ❤️
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+FOOTER
+======================================= -->
+
+<footer>
+
+    Made with ❤️ by
+
+    <strong>
+
+        Raunak
+
+    </strong>
+
+</footer>
+
+<!-- =======================================
+LIBRARIES
+
+======================================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- =======================================
+JS FILES
+======================================= -->
+
+<script src="js/script.js"></script>
+
+<script src="js/hero.js"></script>
+<script src="js/envelope.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/gifts.js"></script>
+<script src="js/finale.js"></script>
 
 </body>
 

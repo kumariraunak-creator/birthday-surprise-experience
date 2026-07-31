@@ -1,81 +1,186 @@
-const titles=[
+/* ==========================================
+   GIFTS SECTION - PREMIUM V2
+   Author : Raunak
+========================================== */
 
-"❤️ A Message",
+const giftBoxes = document.querySelectorAll(".gift-box");
 
-"🌹 A Wish",
+const giftMessages = [
 
-"😂 A Funny Memory",
+`💖
+You are the most beautiful
+part of my life.
 
-"💖 A Promise",
+Happy Birthday Eshu Ji ❤️`,
 
-"⭐ A Dream",
+`🌹
+May your smile always
+shine brighter than
+the stars.
 
-"🎂 Final Gift"
+Stay Happy Forever ❤️`,
+
+`🎂
+I hope every dream
+you have comes true.
+
+Happy Birthday My
+Favorite Person ❤️`
 
 ];
 
-const messages=[
+// ==============================
+// OPEN GIFT
+// ==============================
 
-"You are my favorite person in the entire world.",
+giftBoxes.forEach((gift,index)=>{
 
-"I pray every dream of yours comes true.",
+    // Create Message Box
 
-"I still smile whenever I remember our funniest moments together.",
+    const msg=document.createElement("div");
 
-"I'll always support you and stand beside you.",
+    msg.className="gift-message";
 
-"I can't wait to create many more memories with you.",
+    msg.innerHTML=giftMessages[index];
 
-"Happy Birthday Baby ❤️ Thank you for being you."
+    gift.appendChild(msg);
 
-];
+    gift.addEventListener("click",()=>{
 
-let opened=0;
+        // Prevent Multiple Opens
 
-let openedBox=[false,false,false,false,false,false];
+        if(gift.classList.contains("open")) return;
 
-const popup=document.getElementById("popup");
+        // Open Gift
 
-const title=document.getElementById("title");
+        gift.classList.add("open");
 
-const message=document.getElementById("message");
+        // Confetti
 
-const nextBtn=document.getElementById("nextBtn");
+        if(typeof confetti!=="undefined"){
 
-function openGift(box,index){
+            confetti({
 
-if(openedBox[index]) return;
+                particleCount:180,
 
-openedBox[index]=true;
+                spread:90,
 
-opened++;
+                startVelocity:35,
 
-box.innerHTML="❤️";
+                origin:{
+                    y:.6
+                }
 
-box.style.transform="scale(1.2)";
+            });
 
-title.innerHTML=titles[index];
+        }
 
-message.innerHTML=messages[index];
+        // Bounce Animation
 
-popup.style.display="flex";
+        gift.animate(
 
-if(opened===6){
+        [
 
-nextBtn.style.display="block";
+            {
+
+                transform:"scale(.9)"
+
+            },
+
+            {
+
+                transform:"scale(1.08)"
+
+            },
+
+            {
+
+                transform:"scale(1)"
+
+            }
+
+        ],
+
+        {
+
+            duration:500,
+
+            easing:"ease-out"
+
+        });
+
+    });
+
+});
+
+// ==============================
+// FLOATING SPARKLES
+// ==============================
+
+function createSparkle(){
+
+    const sparkle=document.createElement("div");
+
+    sparkle.innerHTML="✨";
+
+    sparkle.style.position="fixed";
+
+    sparkle.style.left=Math.random()*100+"vw";
+
+    sparkle.style.top=(80+Math.random()*20)+"vh";
+
+    sparkle.style.fontSize=(12+Math.random()*18)+"px";
+
+    sparkle.style.pointerEvents="none";
+
+    sparkle.style.opacity=".8";
+
+    sparkle.style.zIndex="999";
+
+    document.body.appendChild(sparkle);
+
+    sparkle.animate(
+
+    [
+
+        {
+
+            transform:"translateY(0) scale(1)",
+
+            opacity:1
+
+        },
+
+        {
+
+            transform:"translateY(-120px) scale(2)",
+
+            opacity:0
+
+        }
+
+    ],
+
+    {
+
+        duration:2500,
+
+        easing:"ease-out"
+
+    });
+
+    setTimeout(()=>{
+
+        sparkle.remove();
+
+    },2500);
 
 }
 
-}
+setInterval(createSparkle,1800);
 
-function closePopup(){
+// ==============================
+// CONSOLE
+// ==============================
 
-popup.style.display="none";
-
-}
-
-function nextPage(){
-
-window.location="game.html";
-
-}
+console.log("🎁 Premium Gifts Loaded Successfully ❤️");

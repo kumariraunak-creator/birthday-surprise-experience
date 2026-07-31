@@ -1,0 +1,370 @@
+/* ==========================================
+   ENVELOPE SECTION - PREMIUM V2
+   Author : Raunak
+========================================== */
+
+.envelope-section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:100px 20px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.envelope-wrapper{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ===============================
+   Envelope
+================================ */
+
+.envelope{
+
+    position:relative;
+
+    width:420px;
+
+    height:280px;
+
+    cursor:pointer;
+
+    transition:.5s ease;
+
+    perspective:1200px;
+
+}
+
+/* Glow */
+
+.envelope::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-30px;
+
+    border-radius:30px;
+
+    background:radial-gradient(
+
+        circle,
+
+        rgba(255,77,109,.18),
+
+        transparent
+
+    );
+
+    filter:blur(35px);
+
+    z-index:-1;
+
+}
+
+/* ===============================
+   Back
+================================ */
+
+.envelope-back{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:15px;
+
+    background:linear-gradient(
+
+        145deg,
+
+        #b71c3d,
+
+        #ff4d6d
+
+    );
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.35);
+
+}
+
+/* ===============================
+   Front
+================================ */
+
+.envelope-front{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        145deg,
+
+        #ff4d6d,
+
+        #ff758f
+
+    );
+
+    clip-path:polygon(
+
+        0 100%,
+
+        50% 52%,
+
+        100% 100%
+
+    );
+
+    z-index:4;
+
+}
+
+/* ===============================
+   Flap
+================================ */
+
+.envelope-flap{
+
+    position:absolute;
+
+    width:100%;
+
+    height:52%;
+
+    background:#ff6384;
+
+    clip-path:polygon(
+
+        0 0,
+
+        100% 0,
+
+        50% 100%
+
+    );
+
+    transform-origin:top;
+
+    transition:.9s ease;
+
+    z-index:6;
+
+}
+
+/* ===============================
+   Letter
+================================ */
+
+.letter{
+
+    position:absolute;
+
+    width:88%;
+
+    height:92%;
+
+    left:6%;
+
+    bottom:8px;
+
+    background:#fffaf5;
+
+    border-radius:12px;
+
+    padding:30px;
+
+    overflow:hidden;
+
+    transform:translateY(120px);
+
+    transition:1s ease;
+
+    box-shadow:
+
+        0 10px 30px rgba(0,0,0,.2);
+
+    z-index:2;
+
+}
+
+.letter h3{
+
+    font-family:'Great Vibes',cursive;
+
+    color:#d6336c;
+
+    font-size:42px;
+
+    margin-bottom:18px;
+
+}
+
+.letter p{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:20px;
+
+    line-height:34px;
+
+    color:#444;
+
+    white-space:pre-line;
+
+}
+
+/* ===============================
+   Hover
+================================ */
+
+.envelope:hover{
+
+    transform:
+
+        translateY(-10px)
+
+        scale(1.02);
+
+}
+
+/* ===============================
+   Open Animation
+================================ */
+
+.envelope.open .envelope-flap{
+
+    transform:rotateX(180deg);
+
+}
+
+.envelope.open .letter{
+
+    transform:translateY(-90px);
+
+}
+
+/* ===============================
+   Wax Seal
+================================ */
+
+.envelope::after{
+
+    content:"❤";
+
+    position:absolute;
+
+    left:50%;
+
+    top:48%;
+
+    transform:translate(-50%,-50%);
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:#b3002d;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:22px;
+
+    z-index:10;
+
+    box-shadow:
+
+        0 0 20px rgba(179,0,45,.5);
+
+}
+
+/* Open hone ke baad seal hide */
+
+.envelope.open::after{
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+/* ===============================
+   Responsive
+================================ */
+
+@media(max-width:768px){
+
+.envelope{
+
+width:320px;
+
+height:220px;
+
+}
+
+.letter{
+
+padding:20px;
+
+}
+
+.letter h3{
+
+font-size:30px;
+
+}
+
+.letter p{
+
+font-size:17px;
+
+line-height:28px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.envelope{
+
+width:280px;
+
+height:190px;
+
+}
+
+}
